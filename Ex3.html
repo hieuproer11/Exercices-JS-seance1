@@ -1,0 +1,51 @@
+<html>
+
+<body>
+
+<h1>Jeu : Pierre, Feuille, Ciseaux</h1>
+
+<button id="pierre">pierre</button>
+<button id="feuille">feuille</button>
+<button id="ciseaux">ciseaux</button>
+
+<p>Choix de l'ordinateur : <span id="choixOrdinateur">?</span></p>
+<p id="result">Résultat : </p>
+<p id="score">Score - Joueur : 0 | Ordinateur : 0</p>
+
+<script>
+    const choix = ['pierre', 'feuille', 'ciseaux'];
+    const boutons = document.querySelectorAll('button');
+    let score = { joueur: 0, ordinateur: 0 };
+
+    function jouerTour(joueur) {
+    const ordinateur = choix[Math.floor(Math.random() * 3)];
+    document.getElementById('choixOrdinateur').textContent = ordinateur;
+
+    let res;
+    if (joueur === ordinateur) {
+    res = "Égalité !";
+} else if (
+    (joueur === 'pierre' && ordinateur === 'ciseaux') ||
+    (joueur === 'feuille' && ordinateur === 'pierre') ||
+    (joueur === 'ciseaux' && ordinateur === 'feuille')
+    ) {
+    res = "Tu gagnes !";
+    score.joueur++;
+} else {
+    res = "L'ordinateur gagne !";
+    score.ordinateur++;
+}
+
+    document.getElementById('result').textContent = "Résultat : " + res;
+    document.getElementById('score').textContent =
+    `Score - Joueur : ${score.joueur} | Ordinateur : ${score.ordinateur}`;
+}
+
+    boutons.forEach(bouton => {
+    bouton.addEventListener('click', e => {
+        jouerTour(e.target.textContent) })
+});
+</script>
+
+</body>
+</html>
